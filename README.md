@@ -12,8 +12,8 @@ M5Stack Tab5 (STA + SoftAP + DHCP + NAPT)
         └── M5Stack Basic
 ```
 
-Status: working AP+STA+NAPT spike. Mac internet access through Tab5 is
-confirmed; M5Stack Basic and UIFlow2 bridge tests are pending. See
+Status: working AP+STA+NAPT spike. Mac internet access through Tab5 and the
+M5Stack Basic/UIFlow2 bridge test are confirmed. See
 [docs/notes.md](docs/notes.md).
 
 ## Setup
@@ -53,9 +53,9 @@ Flashing replaces UIFlow2 temporarily; back up borrowed boards first.
 ## Limitations
 
 Local experiment only. AP+STA+NAPT over ESP-Hosted works with a phone Wi-Fi
-hotspot; throughput and the Basic/UIFlow2 bridge test are still unverified. The
-AP channel follows the upstream channel, DNS is `8.8.8.8`, and there is no
-configuration UI or persistence.
+hotspot; throughput and long-run stability are still unverified. The AP channel
+follows the upstream channel, DNS is `8.8.8.8`, and there is no configuration
+UI or persistence.
 
 ## License
 

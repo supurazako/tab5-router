@@ -15,8 +15,8 @@ phone Wi-Fi tethering -> Tab5 (STA + SoftAP + NAPT) -> Mac + M5Stack Basic
 - [x] Mac can join the Tab5 AP and receives a `192.168.4.x` address
 - [x] Mac can reach the Tab5 AP gateway (`192.168.4.1`)
 - [x] Mac can reach the internet through Tab5 NAPT
-- [ ] M5Stack Basic can join the Tab5 AP and reach the Mac
-- [ ] UIFlow2 sample can talk to `vpl-bridge` on the Mac through the Tab5 AP
+- [x] M5Stack Basic can join the Tab5 AP and reach the Mac
+- [x] UIFlow2 sample can talk to `vpl-bridge` on the Mac through the Tab5 AP
 
 ## Results
 
@@ -26,4 +26,4 @@ phone Wi-Fi tethering -> Tab5 (STA + SoftAP + NAPT) -> Mac + M5Stack Basic
 - First STA attempts failed with `reason=204` (`HANDSHAKE_TIMEOUT`); the cause
   was a wrong upstream Wi-Fi password. Fixing the password in `secrets.h` and
   reflashing resolved it.
-- Pending: M5Stack Basic on the Tab5 AP and UIFlow2 -> `vpl-bridge` test
+- M5Stack Basic joined the Tab5 AP and reached `vpl-bridge` on the Mac from UIFlow2 (end-to-end verified)
