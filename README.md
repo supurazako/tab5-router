@@ -1,6 +1,6 @@
 # tab5-router
 
-Experimental Wi-Fi AP/router for M5Stack Tab5 using Arduino-ESP32.
+Turn an M5Stack Tab5 into a small Wi-Fi AP/router using Arduino-ESP32.
 
 ```text
 phone Wi-Fi tethering
@@ -12,77 +12,49 @@ M5Stack Tab5 (STA + SoftAP + DHCP + NAPT)
         └── M5Stack Basic
 ```
 
-The goal is to turn Tab5 into a small local router so a Mac and an M5Stack
-Basic can be on the same LAN even when only a phone tethering connection is
-available.
-
-## Status
-
-Initial spike. Compiles for `esp32:esp32:m5stack_tab5`; hardware validation is
-pending.
-
-## Tested environment
-
-- M5Stack Tab5 (ESP32-P4 + ESP32-C6 via ESP-Hosted)
-- Arduino-ESP32 3.3.13
-- M5Unified / M5GFX 0.3.1
-- Arduino CLI 1.6.1
+Status: initial spike. Compiles for `esp32:esp32:m5stack_tab5`; hardware
+validation is pending. See [docs/notes.md](docs/notes.md).
 
 ## Setup
-
-Copy the example secrets file and edit it locally:
 
 ```sh
 cp secrets.example.h secrets.h
 ```
 
-Set:
+Edit `secrets.h`:
 
 - `UPSTREAM_WIFI_SSID` / `UPSTREAM_WIFI_PASS`: phone tethering Wi-Fi
-- `AP_SSID` / `AP_PASS`: Wi-Fi network broadcast by Tab5 (WPA2, password at
-  least 8 characters)
+- `AP_SSID` / `AP_PASS`: Wi-Fi broadcast by Tab5 (WPA2, 8+ characters)
 
-`secrets.h` is ignored by git. Do not commit real Wi-Fi credentials.
+`secrets.h` is ignored by git.
 
-Flashing this sketch replaces the UIFlow2 firmware temporarily. Back up any
-borrowed board's full flash before writing.
+## Build and flash
 
-## Build and upload
+Requires Arduino-ESP32 3.3.13 and M5Unified 0.3.1.
 
 ```sh
 arduino-cli compile --fqbn esp32:esp32:m5stack_tab5 .
-arduino-cli upload -p /dev/cu.usbmodem... --fqbn esp32:esp32:m5stack_tab5 .
-arduino-cli monitor -p /dev/cu.usbmodem... -c baudrate=115200
+arduino-cli upload -p <port> --fqbn esp32:esp32:m5stack_tab5 .
+arduino-cli monitor -p <port> -c baudrate=115200
 ```
 
-Replace the serial port with the one shown by `arduino-cli board list`.
+Flashing replaces UIFlow2 temporarily; back up borrowed boards first.
 
-## Expected behavior
+## Behavior
 
-- Tab5 connects to the upstream phone Wi-Fi as a station (STA).
-- Tab5 broadcasts the AP SSID and serves DHCP on `192.168.4.1/24`
-  (clients get addresses from `192.168.4.2`).
-- When the upstream STA gets an IP address, `WiFi.AP.enableNAPT(true)` is
-  called so AP clients can use the upstream connection through NAT.
-- The Tab5 screen and serial log show upstream status, AP IP, client count,
-  and NAPT state.
+- STA connects to the upstream phone Wi-Fi.
+- Tab5 broadcasts `AP_SSID` and serves DHCP on `192.168.4.1/24`.
+- After the STA gets an IP, NAPT is enabled for AP clients.
+- The screen and serial log show upstream status, AP IP, clients, and NAPT.
+- Connect the Mac and M5Stack Basic to the Tab5 AP; use the Mac's
+  `192.168.4.x` address in UIFlow2 `connect bridge`.
 
-Connect the Mac and M5Stack Basic to the Tab5 AP. They should receive
-addresses in `192.168.4.x` and be able to communicate with each other. When
-running the Moqumoqu bridge on the Mac, use the Mac's `192.168.4.x` address in
-`connect bridge`.
+## Limitations
 
-## Known limitations / next checks
-
-- ESP-Hosted AP+STA concurrency and NAPT on Tab5 still need hardware testing.
-- The AP channel follows the upstream STA channel on ESP32.
-- DNS advertised to clients is `8.8.8.8`; if upstream blocks it, use another
-  resolver or improve DNS forwarding.
-- No captive portal, UI controls, or persistent configuration yet.
-- Do not expose this AP to untrusted networks; it is a local development
-  experiment.
+Local experiment only. AP+STA concurrency and NAPT over ESP-Hosted still need
+hardware validation. The AP channel follows the upstream channel, DNS is
+`8.8.8.8`, and there is no configuration UI or persistence.
 
 ## License
 
-Licensed under either of MIT or Apache License, Version 2.0 at your option
-(`MIT OR Apache-2.0`). See `LICENSE`, `LICENSE-MIT`, and `LICENSE-APACHE`.
+MIT OR Apache-2.0. See `LICENSE`, `LICENSE-MIT`, and `LICENSE-APACHE`.
