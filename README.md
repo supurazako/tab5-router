@@ -52,9 +52,10 @@ Flashing replaces UIFlow2 temporarily; back up borrowed boards first.
 
 ## Limitations
 
-Local experiment only. AP+STA concurrency and NAPT over ESP-Hosted still need
-hardware validation. The AP channel follows the upstream channel, DNS is
-`8.8.8.8`, and there is no configuration UI or persistence.
+Local experiment only. AP+STA+NAPT over ESP-Hosted works with a phone Wi-Fi
+hotspot; throughput and the Basic/UIFlow2 bridge test are still unverified. The
+AP channel follows the upstream channel, DNS is `8.8.8.8`, and there is no
+configuration UI or persistence.
 
 ## License
 
