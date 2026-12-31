@@ -12,8 +12,9 @@ M5Stack Tab5 (STA + SoftAP + DHCP + NAPT)
         └── M5Stack Basic
 ```
 
-Status: initial spike. Compiles for `esp32:esp32:m5stack_tab5`; hardware
-validation is pending. See [docs/notes.md](docs/notes.md).
+Status: working AP+STA+NAPT spike. Mac internet access through Tab5 is
+confirmed; M5Stack Basic and UIFlow2 bridge tests are pending. See
+[docs/notes.md](docs/notes.md).
 
 ## Setup
 

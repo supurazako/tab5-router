@@ -10,10 +10,19 @@ phone Wi-Fi tethering -> Tab5 (STA + SoftAP + NAPT) -> Mac + M5Stack Basic
 
 ## Verification checklist
 
-- [ ] Arduino CLI build succeeds for `esp32:esp32:m5stack_tab5`
-- [ ] Tab5 screen and serial log show AP/STA status
-- [ ] Mac can join the Tab5 AP and receives a `192.168.4.x` address
-- [ ] Mac can reach the Tab5 AP gateway (`192.168.4.1`)
-- [ ] Mac can reach the internet through Tab5 NAPT
+- [x] Arduino CLI build succeeds for `esp32:esp32:m5stack_tab5`
+- [x] Tab5 screen and serial log show AP/STA status
+- [x] Mac can join the Tab5 AP and receives a `192.168.4.x` address
+- [x] Mac can reach the Tab5 AP gateway (`192.168.4.1`)
+- [x] Mac can reach the internet through Tab5 NAPT
 - [ ] M5Stack Basic can join the Tab5 AP and reach the Mac
 - [ ] UIFlow2 sample can talk to `vpl-bridge` on the Mac through the Tab5 AP
+
+## Results
+
+- Upstream: phone Wi-Fi tethering (2.4 GHz) via STA
+- Tab5 AP: DHCP on `192.168.4.1/24`; Mac received `192.168.4.2`
+- NAPT enabled after upstream got an IP; Mac internet access confirmed
+- First STA attempts failed with `reason=204` (`HANDSHAKE_TIMEOUT`); resolved
+  before recording the final working configuration
+- Pending: M5Stack Basic on the Tab5 AP and UIFlow2 -> `vpl-bridge` test
