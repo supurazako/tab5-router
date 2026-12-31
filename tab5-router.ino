@@ -61,8 +61,12 @@ static void onNetworkEvent(arduino_event_id_t event, arduino_event_info_t info) 
             uiDirty = true;
             break;
         case ARDUINO_EVENT_WIFI_STA_LOST_IP:
+            Serial.println("STA lost IP");
+            setNapt(false);
+            uiDirty = true;
+            break;
         case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
-            Serial.println("STA disconnected");
+            Serial.printf("STA disconnected (reason=%d)\n", int(info.wifi_sta_disconnected.reason));
             setNapt(false);
             uiDirty = true;
             break;
@@ -130,6 +134,7 @@ void setup() {
 
     Network.onEvent(onNetworkEvent);
     WiFi.persistent(false);
+    WiFi.setAutoReconnect(true);
 
     WiFi.AP.begin();
     WiFi.AP.config(AP_IP, AP_IP, AP_MASK, AP_LEASE_START, AP_DNS);
