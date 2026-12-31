@@ -23,6 +23,7 @@ phone Wi-Fi tethering -> Tab5 (STA + SoftAP + NAPT) -> Mac + M5Stack Basic
 - Upstream: phone Wi-Fi tethering (2.4 GHz) via STA
 - Tab5 AP: DHCP on `192.168.4.1/24`; Mac received `192.168.4.2`
 - NAPT enabled after upstream got an IP; Mac internet access confirmed
-- First STA attempts failed with `reason=204` (`HANDSHAKE_TIMEOUT`); resolved
-  before recording the final working configuration
+- First STA attempts failed with `reason=204` (`HANDSHAKE_TIMEOUT`); the cause
+  was a wrong upstream Wi-Fi password. Fixing the password in `secrets.h` and
+  reflashing resolved it.
 - Pending: M5Stack Basic on the Tab5 AP and UIFlow2 -> `vpl-bridge` test
